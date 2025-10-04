@@ -1,0 +1,32 @@
+{% extends "auctions/layout.html" %}
+
+{% block title %}
+    Cat Auctions - Login Page
+{% endblock %}
+
+{% block body %}
+
+    <div class="container form-box login text-center my-5">
+        <img src="../../../media/cat-couch.png" alt="" class="small-img mt-5">
+        <h2>Login</h2>  
+        <p class="text-muted mb-10">Welcome back !</p>
+
+        {% if message %}
+            <div>{{ message }}</div>
+        {% endif %}
+        
+        <form action="{% url 'login' %}" method="post" class="d-flex flex-column justify-content-center">
+            {% csrf_token %}
+            <div class="form-group">
+                <input autofocus class="form-control login" type="text" name="username" placeholder="Username">
+                <input class="form-control login" type="password" name="password" placeholder="Password">
+            </div>
+            <input class="btn btn-primary" type="submit" value="Login">
+        </form>
+        
+    
+        <p class="mt-2">Don't have an account? <a href="{% url 'register' %}">Register here.</a></p>
+    
+    </div>
+
+{% endblock %}
